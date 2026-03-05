@@ -3,11 +3,15 @@ from wagtail.blocks import (
     BooleanBlock,
     CharBlock,
     ChoiceBlock,
+    ListBlock,
+    PageChooserBlock,
     RichTextBlock,
     StreamBlock,
     StructBlock,
     TextBlock,
+    URLBlock,
 )
+from wagtail.documents.blocks import DocumentChooserBlock
 from wagtail.embeds.blocks import EmbedBlock
 from wagtail.images import get_image_model
 from wagtail.images.blocks import ImageChooserBlock
@@ -194,3 +198,38 @@ class BaseStreamBlock(StreamBlock):
         description="An embedded video or other media",
     )
     details_block = DetailsBlock()
+
+
+class PageLinkBlock(StructBlock):
+    page = PageChooserBlock()
+
+
+class DocumentLinkBlock(StructBlock):
+    document = DocumentChooserBlock()
+
+
+class ExternalLinkBlock(StructBlock):
+    url = URLBlock()
+
+
+class LinkStreamBlock(StreamBlock):
+    page = PageLinkBlock(icon="doc-empty")
+    document = DocumentLinkBlock(icon="doc-full")
+    external_url = ExternalLinkBlock(icon="link", label="External URL")
+
+    class Meta:
+        min_num = 1
+        max_num = 1
+
+
+class MenuItemBlock(StructBlock):
+    title = CharBlock(
+        required=False,
+        help_text="Leave blank to use the page title, document title or URL.",
+    )
+    link = LinkStreamBlock()
+
+
+class MenuSectionBlock(StructBlock):
+    heading = CharBlock()
+    links = ListBlock(MenuItemBlock(), min_num=1)

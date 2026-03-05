@@ -1,0 +1,27 @@
+{% load wagtailcore_tags %}
+
+{% if footer_menu %}
+    <nav class="footer__menu" aria-label="Footer">
+        {% for section in footer_menu %}
+            <div>
+                <h2>{{ section.value.heading }}</h2>
+                <ul>
+                    {% for item in section.value.links %}
+                        {% with link=item.link.0.value %}
+                            {% if link.page.live %}
+                                {% pageurl link.page as url %}
+                                {% if url %}
+                                    <li><a href="{{ url }}">{{ item.title|default:link.page.title }}</a></li>
+                                {% endif %}
+                            {% elif link.document %}
+                                <li><a href="{{ link.document.url }}">{{ item.title|default:link.document.title }}</a></li>
+                            {% elif link.url %}
+                                <li><a href="{{ link.url }}">{{ item.title|default:link.url }}</a></li>
+                            {% endif %}
+                        {% endwith %}
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </nav>
+{% endif %}
