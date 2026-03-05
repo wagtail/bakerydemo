@@ -37,7 +37,7 @@ from wagtail.models import (
 )
 from wagtail.search import index
 
-from .blocks import BaseStreamBlock
+from .blocks import BaseStreamBlock, MenuSectionBlock
 
 # Allow filtering by collection
 Image.api_fields = [APIField("collection")]
@@ -579,11 +579,13 @@ class FormPage(AbstractEmailForm):
 
 @register_setting(icon="cog")
 class GenericSettings(ClusterableModel, PreviewableMixin, BaseGenericSetting):
+    footer_menu = StreamField([("section", MenuSectionBlock())], blank=True)
     mastodon_url = models.URLField(verbose_name="Mastodon URL", blank=True)
     github_url = models.URLField(verbose_name="GitHub URL", blank=True)
     organisation_url = models.URLField(verbose_name="Organisation URL", blank=True)
 
     panels = [
+        FieldPanel("footer_menu"),
         MultiFieldPanel(
             [
                 FieldPanel("github_url"),
@@ -591,7 +593,7 @@ class GenericSettings(ClusterableModel, PreviewableMixin, BaseGenericSetting):
                 FieldPanel("organisation_url"),
             ],
             "Social settings",
-        )
+        ),
     ]
 
     def get_preview_template(self, request, mode_name):

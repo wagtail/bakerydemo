@@ -832,6 +832,25 @@ footer {
   background-color: var(--white);
 }
 
+.footer__menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.footer__menu h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.625rem;
+}
+
+.footer__menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .footer__icon a {
   display: inline-grid;
   background-color: var(--cream);
