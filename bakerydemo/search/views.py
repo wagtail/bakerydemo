@@ -42,9 +42,9 @@ def search(request):
             preserved_order = Case(
                 *[When(id=pk, then=pos) for pos, pk in enumerate(page_ids)]
             )
-            search_results = Page.objects.live().filter(
-                id__in=page_ids
-            ).order_by(preserved_order)
+            search_results = (
+                Page.objects.live().filter(id__in=page_ids).order_by(preserved_order)
+            )
 
         query = Query.get(search_query)
 
