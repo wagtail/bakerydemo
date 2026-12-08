@@ -1,5 +1,6 @@
 from django.utils.functional import cached_property
 from wagtail.blocks import (
+    BooleanBlock,
     CharBlock,
     ChoiceBlock,
     RichTextBlock,
@@ -143,6 +144,23 @@ class BlockQuote(StructBlock):
         description = "A quote with an optional attribution"
 
 
+class DetailsBlock(StructBlock):
+    summary = CharBlock()
+    content = RichTextBlock()
+    open = BooleanBlock(
+        required=False, default=False, help_text="Show the content when the page loads."
+    )
+
+    class Meta:
+        icon = "collapse-down"
+        template = "blocks/details_block.html"
+        preview_value = {
+            "summary": "How should I store fresh bread?",
+            "content": "<p>Freeze sliced bread if you won’t finish it in a few days.</p>",
+        }
+        description = "Collapsible content with a visible summary"
+
+
 # StreamBlocks
 class BaseStreamBlock(StreamBlock):
     """
@@ -175,3 +193,4 @@ class BaseStreamBlock(StreamBlock):
         preview_value="https://www.youtube.com/watch?v=mwrGSfiB1Mg",
         description="An embedded video or other media",
     )
+    details_block = DetailsBlock()
