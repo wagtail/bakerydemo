@@ -39,7 +39,7 @@
             <base target="_blank">
         {% endif %}
 
-        <script>
+        <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
             (() => {
                 let storedTheme = null;
                 try {

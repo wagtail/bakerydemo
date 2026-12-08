@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/stable/ref/settings/
 import os
 
 import dj_database_url
+from django.utils.csp import CSP
 
 # Build paths inside the project like this: os.path.join(PROJECT_DIR, ...)
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -284,35 +285,42 @@ WAGTAILIMAGES_AVIF_QUALITY = 60
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "changeme")
 
-# Content Security policy settings
-# http://django-csp.readthedocs.io/en/latest/configuration.html
-
-# Only enable CSP when enabled through environment variables.
+# Content Security Policy
+# https://docs.djangoproject.com/en/6.0/howto/csp/
 if "CSP_DEFAULT_SRC" in os.environ:
-    MIDDLEWARE.append("csp.middleware.CSPMiddleware")
+    MIDDLEWARE.append("django.middleware.csp.ContentSecurityPolicyMiddleware")
+    TEMPLATES[0]["OPTIONS"]["context_processors"].append(
+        "django.template.context_processors.csp"
+    )
 
-    # Only report violations, don't enforce policy
-    CSP_REPORT_ONLY = True
+    CSP_ENV_VARS = {
+        "default-src": "CSP_DEFAULT_SRC",
+        "script-src": "CSP_SCRIPT_SRC",
+        "style-src": "CSP_STYLE_SRC",
+        "img-src": "CSP_IMG_SRC",
+        "media-src": "CSP_MEDIA_SRC",
+        "connect-src": "CSP_CONNECT_SRC",
+        "font-src": "CSP_FONT_SRC",
+        "base-uri": "CSP_BASE_URI",
+        "object-src": "CSP_OBJECT_SRC",
+        "frame-src": "CSP_FRAME_SRC",
+        "form-action": "CSP_FORM_ACTION",
+        "manifest-src": "CSP_MANIFEST_SRC",
+        "report-uri": "CSP_REPORT_URI",
+    }
+    # Keep the quotes around CSP keywords such as 'self' and 'none'.
+    csp_config = {
+        directive: [source.strip() for source in os.environ[env_var].split(",")]
+        for directive, env_var in CSP_ENV_VARS.items()
+        if env_var in os.environ
+    }
 
-    # The “special” source values of 'self', 'unsafe-inline', 'unsafe-eval', and 'none' must be quoted!
-    # e.g.: CSP_DEFAULT_SRC = "'self'" Without quotes they will not work as intended.
+    # Allow the inline theme script and retain the default-src fallback.
+    csp_config.setdefault("script-src", csp_config["default-src"].copy()).append(
+        CSP.NONCE
+    )
 
-    CSP_DEFAULT_SRC = os.environ.get("CSP_DEFAULT_SRC").split(",")
-    if "CSP_SCRIPT_SRC" in os.environ:
-        CSP_SCRIPT_SRC = os.environ.get("CSP_SCRIPT_SRC").split(",")
-    if "CSP_STYLE_SRC" in os.environ:
-        CSP_STYLE_SRC = os.environ.get("CSP_STYLE_SRC").split(",")
-    if "CSP_IMG_SRC" in os.environ:
-        CSP_IMG_SRC = os.environ.get("CSP_IMG_SRC").split(",")
-    if "CSP_CONNECT_SRC" in os.environ:
-        CSP_CONNECT_SRC = os.environ.get("CSP_CONNECT_SRC").split(",")
-    if "CSP_FONT_SRC" in os.environ:
-        CSP_FONT_SRC = os.environ.get("CSP_FONT_SRC").split(",")
-    if "CSP_BASE_URI" in os.environ:
-        CSP_BASE_URI = os.environ.get("CSP_BASE_URI").split(",")
-    if "CSP_OBJECT_SRC" in os.environ:
-        CSP_OBJECT_SRC = os.environ.get("CSP_OBJECT_SRC").split(",")
-    if "CSP_FRAME_SRC" in os.environ:
-        CSP_FRAME_SRC = os.environ.get("CSP_FRAME_SRC").split(",")
-    if "CSP_REPORT_URI" in os.environ:
-        CSP_REPORT_URI = os.environ.get("CSP_REPORT_URI")
+    if os.environ.get("CSP_REPORT_ONLY", "true").strip().lower() == "true":
+        SECURE_CSP_REPORT_ONLY = csp_config
+    else:
+        SECURE_CSP = csp_config
