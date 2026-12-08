@@ -24,28 +24,33 @@
             </div>
         {% endif %}
 
-        {% if page.get_child_tags %}
-            <nav aria-label="Blog tag filters">
-                <ul class="blog-tags">
-                    <li>
-                        {% if tag %}
-                            <a class="blog-tags__pill" href="{{ self.url }}">All</a>
-                        {% else %}
-                            <span class="blog-tags__pill blog-tags__pill--selected">All</span>
-                        {% endif %}
-                    </li>
-                    {% for child_tag in page.get_child_tags %}
+        {% with child_tags=self.get_child_tags %}
+            {% if child_tags or tag %}
+                <nav aria-label="Blog tag filters">
+                    <ul class="blog-tags">
                         <li>
-                            {% if tag and child_tag.slug == tag.slug %}
-                                <span class="blog-tags__pill blog-tags__pill--selected">{{ child_tag }}</span>
+                            {% if tag %}
+                                <a class="blog-tags__pill" href="{{ self.url }}">All</a>
                             {% else %}
-                                <a class="blog-tags__pill" href="{{ child_tag.url }}">{{ child_tag }}</a>
+                                <span class="blog-tags__pill blog-tags__pill--selected">All</span>
                             {% endif %}
                         </li>
-                    {% endfor %}
-                </ul>
-            </nav>
-        {% endif %}
+                        {% for child_tag in child_tags %}
+                            <li>
+                                {% if tag and child_tag.slug == tag.slug %}
+                                    <span class="blog-tags__pill blog-tags__pill--selected">{{ child_tag }}</span>
+                                {% else %}
+                                    <a class="blog-tags__pill" href="{{ child_tag.url }}">{{ child_tag }}</a>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                        {% if tag and tag not in child_tags %}
+                            <li><span class="blog-tags__pill blog-tags__pill--selected">{{ tag }}</span></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% endwith %}
 
         <div class="blog-list">
             {% if posts %}
