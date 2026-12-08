@@ -39,7 +39,7 @@ class RecipePersonRelationship(Orderable, models.Model):
 
     api_fields = [
         APIField("page"),
-        APIField("person"),
+        APIField("person", writable=True),
     ]
 
 
@@ -114,13 +114,13 @@ class RecipePage(Page):
     ]
 
     api_fields = [
-        APIField("date_published"),
-        APIField("subtitle"),
-        APIField("introduction"),
-        APIField("backstory"),
-        APIField("recipe_headline"),
-        APIField("body"),
-        APIField("recipe_person_relationship"),
+        APIField("date_published", writable=True),
+        APIField("subtitle", writable=True),
+        APIField("introduction", writable=True),
+        APIField("backstory", writable=True),
+        APIField("recipe_headline", writable=True),
+        APIField("body", writable=True),
+        APIField("recipe_person_relationship", writable=True),
     ]
 
     def authors(self):
@@ -176,7 +176,7 @@ class RecipeIndexPage(Page):
     # date that they were published
     # https://docs.wagtail.org/en/stable/getting_started/tutorial.html#overriding-context
     def get_context(self, request):
-        context = super(RecipeIndexPage, self).get_context(request)
+        context = super().get_context(request)
         context["recipes"] = (
             RecipePage.objects.descendant_of(self).live().order_by("-date_published")
         )
