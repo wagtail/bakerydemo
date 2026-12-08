@@ -11514,6 +11514,105 @@
     }
   },
   {
+    "model": "wagtailcore.revision",
+    "pk": 113,
+    "fields": {
+      "content_type": ["base", "standardpage"],
+      "base_content_type": ["wagtailcore", "page"],
+      "object_id": "84",
+      "created_at": "2026-12-08T16:28:34.948Z",
+      "user": null,
+      "object_str": "FAQ",
+      "content": {
+        "pk": 84,
+        "path": "00010002000A",
+        "depth": 3,
+        "numchild": 0,
+        "translation_key": "2c991a6c-7038-4465-9e2f-fedd4f3daad8",
+        "locale": 1,
+        "latest_revision": null,
+        "live": true,
+        "has_unpublished_changes": false,
+        "first_published_at": null,
+        "last_published_at": null,
+        "live_revision": null,
+        "go_live_at": null,
+        "expire_at": null,
+        "expired": false,
+        "locked": false,
+        "locked_at": null,
+        "locked_by": null,
+        "title": "FAQ",
+        "draft_title": "FAQ",
+        "slug": "faq",
+        "content_type": 38,
+        "url_path": "/home/faq/",
+        "owner": null,
+        "latest_revision_created_at": null,
+        "alias_of": null,
+        "show_in_menus": true,
+        "seo_title": "",
+        "search_description": "",
+        "introduction": "Common questions about this demo and the Wagtail project.",
+        "image": null,
+        "body": "[{\"type\": \"details_block\", \"value\": {\"summary\": \"What is BakeryDemo?\", \"content\": \"<p data-block-key=\\\"vdgt7\\\">BakeryDemo is a sample website designed to showcase the capabilities of the Wagtail Content Management System.</p>\", \"open\": false}, \"id\": \"081a0c00-999e-4106-a954-11f2c3f54a40\"}, {\"type\": \"details_block\", \"value\": {\"summary\": \"What is Wagtail?\", \"content\": \"<p data-block-key=\\\"72di2\\\">Wagtail is a flexible and user-friendly open-source CMS built on the Python web framework Django. It allows you to create and manage websites with ease.</p>\", \"open\": false}, \"id\": \"4bdb463a-b6c7-4873-957a-6ed4f797ea3a\"}, {\"type\": \"details_block\", \"value\": {\"summary\": \"Where can I find the Wagtail documentation?\", \"content\": \"<p data-block-key=\\\"igg0l\\\">You can find the official Wagtail documentation at the following link: <a href=\\\"https://docs.wagtail.org/en/stable/index.html\\\">Wagtail Documentation</a></p>\", \"open\": false}, \"id\": \"d8697c33-1649-4650-b731-7b25e38dd6b3\"}, {\"type\": \"details_block\", \"value\": {\"summary\": \"How can I contribute to BakeryDemo?\", \"content\": \"<p data-block-key=\\\"s8djq\\\">We welcome contributions to BakeryDemo! You can find detailed guidelines and instructions on how to contribute in our <a href=\\\"https://github.com/wagtail/bakerydemo/blob/main/CONTRIBUTING.md\\\">BakeryDemo Contribution Guide</a>.</p>\", \"open\": false}, \"id\": \"c3524098-d468-46b5-a225-db92e7e6b742\"}, {\"type\": \"details_block\", \"value\": {\"summary\": \"How can I contribute to the Wagtail project?\", \"content\": \"<p data-block-key=\\\"nc97k\\\">If you are interested in contributing to the Wagtail project itself, you can find information on how to get involved and contribute in the official <a href=\\\"https://docs.wagtail.org/en/latest/contributing/index.html\\\">Wagtail Contribution Guide</a>.</p>\", \"open\": false}, \"id\": \"54152127-065d-40e9-94ec-5506ce500675\"}]",
+        "wagtail_admin_comments": []
+      },
+      "approved_go_live_at": null
+    }
+  },
+  {
+    "model": "wagtailcore.revision",
+    "pk": 114,
+    "fields": {
+      "content_type": ["breads", "breadpage"],
+      "base_content_type": ["wagtailcore", "page"],
+      "object_id": "34",
+      "created_at": "2026-12-08T16:28:47.327Z",
+      "user": null,
+      "object_str": "Anadama",
+      "content": {
+        "pk": 34,
+        "path": "0001000200010003",
+        "depth": 4,
+        "numchild": 0,
+        "translation_key": "8c3db6f9-d293-4275-baf9-840132947d36",
+        "locale": 1,
+        "latest_revision": 6,
+        "live": true,
+        "has_unpublished_changes": false,
+        "first_published_at": "2019-02-10T13:00:21.882Z",
+        "last_published_at": "2023-09-01T16:55:11.622Z",
+        "live_revision": 6,
+        "go_live_at": null,
+        "expire_at": null,
+        "expired": false,
+        "locked": false,
+        "locked_at": null,
+        "locked_by": null,
+        "title": "Anadama",
+        "draft_title": "Anadama",
+        "slug": "anadama-bread",
+        "content_type": 46,
+        "url_path": "/home/breads/anadama-bread/",
+        "owner": null,
+        "latest_revision_created_at": "2023-09-01T16:55:11.596Z",
+        "alias_of": null,
+        "show_in_menus": false,
+        "seo_title": "",
+        "search_description": "",
+        "introduction": "It is not readily agreed exactly when or where the bread originated, except it existed before 1850 in Rockport, Massachusetts. It is thought to have come from the local fishing community, but it may have come through the Finnish community of local stonecutters.",
+        "image": 26,
+        "body": "[{\"type\": \"details_block\", \"value\": {\"summary\": \"Why is it called Anadama bread?\", \"content\": \"<p>One folk tale traces the name to a fisherman\\u2019s exasperated remark about his wife, Anna, when he used leftover cornmeal and molasses to make bread.</p>\", \"open\": false}, \"id\": \"ac1ceb7f-62c4-46a2-9183-399d0d0dcee8\"}]",
+        "origin": 3,
+        "bread_type": 4,
+        "wagtail_admin_comments": [],
+        "ingredients": [8, 6, 7, 2, 5, 3, 1]
+      },
+      "approved_go_live_at": null
+    }
+  },
+  {
     "model": "wagtailcore.page",
     "pk": 1,
     "fields": {
@@ -11590,12 +11689,12 @@
       "numchild": 0,
       "translation_key": "8c3db6f9-d293-4275-baf9-840132947d36",
       "locale": 1,
-      "latest_revision": 6,
+      "latest_revision": 114,
       "live": true,
       "has_unpublished_changes": false,
       "first_published_at": "2019-02-10T13:00:21.882Z",
-      "last_published_at": "2023-09-01T16:55:11.622Z",
-      "live_revision": 6,
+      "last_published_at": "2026-12-08T16:28:47.348Z",
+      "live_revision": 114,
       "go_live_at": null,
       "expire_at": null,
       "expired": false,
@@ -11611,7 +11710,7 @@
       "seo_title": "",
       "show_in_menus": false,
       "search_description": "",
-      "latest_revision_created_at": "2023-09-01T16:55:11.596Z",
+      "latest_revision_created_at": "2026-12-08T16:28:47.327Z",
       "alias_of": null
     }
   },
@@ -11961,7 +12060,7 @@
     "fields": {
       "path": "00010002",
       "depth": 2,
-      "numchild": 7,
+      "numchild": 8,
       "translation_key": "0a325c4d-e292-46ba-b4f1-c4b7e4663c77",
       "locale": 1,
       "latest_revision": 107,
@@ -12701,6 +12800,40 @@
       "search_description": "",
       "latest_revision_created_at": "2023-09-01T16:55:14.971Z",
       "alias_of": null
+    }
+  },
+  {
+    "model": "wagtailcore.page",
+    "pk": 84,
+    "fields": {
+      "path": "00010002000A",
+      "depth": 3,
+      "numchild": 0,
+      "translation_key": "2c991a6c-7038-4465-9e2f-fedd4f3daad8",
+      "locale": 1,
+      "latest_revision": 113,
+      "live": true,
+      "has_unpublished_changes": false,
+      "first_published_at": "2026-12-08T16:28:34.955Z",
+      "last_published_at": "2026-12-08T16:28:34.955Z",
+      "live_revision": 113,
+      "go_live_at": null,
+      "expire_at": null,
+      "expired": false,
+      "locked": false,
+      "locked_at": null,
+      "locked_by": null,
+      "title": "FAQ",
+      "draft_title": "FAQ",
+      "slug": "faq",
+      "content_type": ["base", "standardpage"],
+      "url_path": "/home/faq/",
+      "owner": null,
+      "latest_revision_created_at": "2026-12-08T16:28:34.948Z",
+      "alias_of": null,
+      "show_in_menus": true,
+      "seo_title": "",
+      "search_description": ""
     }
   },
   {
@@ -14720,7 +14853,7 @@
     "fields": {
       "introduction": "It is not readily agreed exactly when or where the bread originated, except it existed before 1850 in Rockport, Massachusetts. It is thought to have come from the local fishing community, but it may have come through the Finnish community of local stonecutters.",
       "image": 26,
-      "body": "[]",
+      "body": "[{\"type\": \"details_block\", \"value\": {\"summary\": \"Why is it called Anadama bread?\", \"content\": \"<p>One folk tale traces the name to a fisherman\\u2019s exasperated remark about his wife, Anna, when he used leftover cornmeal and molasses to make bread.</p>\", \"open\": false}, \"id\": \"ac1ceb7f-62c4-46a2-9183-399d0d0dcee8\"}]",
       "origin": 3,
       "bread_type": 4,
       "ingredients": [8, 6, 7, 2, 5, 3, 1]
@@ -14977,6 +15110,15 @@
       "introduction": "Things to know about this demo site",
       "image": 41,
       "body": "[{\"type\": \"paragraph_block\", \"value\": \"<h2>Welcome to the Wagtail Demo Site!</h2><p>If you've gotten this far, congratulations - you're running an instance of a killer content management system written for and on top of Django, <i>the framework for perfectionists with deadlines.</i></p><p>What does Wagtail get you that Django alone does not?\\u00a0</p><p></p><ul><li>Focus on content creators/managers, rather than developers (but developer-friendly!)</li><li>\\\"Page-centric\\\" content modeling</li><li>Beautiful, modern, intuitive user interface optimized for content people</li><li>Super-powerful hierarchical content management (\\\"content trees\\\")</li><li>User- and group-based permissions system attached to content hierarchies</li><li>Flexible image resizing with a ton of image display helpers</li><li>Innovative \\\"<a href=\\\"https://torchbox.com/blog/rich-text-fields-and-faster-horses/\\\">StreamFields</a>\\\" as an alternative to traditional \\\"anything goes\\\" rich text fields</li><li>Intuitive choosers for embedded Pages, Images, Documents and other content</li><li>Native integration with ElasticSearch to help you build powerful search features</li><li>Template tags to help create image renditions, smart links, and to navigate content trees</li></ul><p>If you're new to Wagtail, there are two primary paths to learning:</p><p></p><ul><li>The source code that powers this demo site</li><li>The official <a href=\\\"https://docs.wagtail.org/en/stable/getting_started/index.html\\\">tutorial</a></li></ul><p></p><p></p>\", \"id\": \"c6629b9b-3e70-4e30-a00c-b1ab878c8df9\"}]"
+    }
+  },
+  {
+    "model": "base.standardpage",
+    "pk": 84,
+    "fields": {
+      "introduction": "Common questions about this demo and the Wagtail project.",
+      "image": null,
+      "body": "[{\"type\": \"details_block\", \"value\": {\"summary\": \"What is BakeryDemo?\", \"content\": \"<p data-block-key=\\\"vdgt7\\\">BakeryDemo is a sample website designed to showcase the capabilities of the Wagtail Content Management System.</p>\", \"open\": false}, \"id\": \"081a0c00-999e-4106-a954-11f2c3f54a40\"}, {\"type\": \"details_block\", \"value\": {\"summary\": \"What is Wagtail?\", \"content\": \"<p data-block-key=\\\"72di2\\\">Wagtail is a flexible and user-friendly open-source CMS built on the Python web framework Django. It allows you to create and manage websites with ease.</p>\", \"open\": false}, \"id\": \"4bdb463a-b6c7-4873-957a-6ed4f797ea3a\"}, {\"type\": \"details_block\", \"value\": {\"summary\": \"Where can I find the Wagtail documentation?\", \"content\": \"<p data-block-key=\\\"igg0l\\\">You can find the official Wagtail documentation at the following link: <a href=\\\"https://docs.wagtail.org/en/stable/index.html\\\">Wagtail Documentation</a></p>\", \"open\": false}, \"id\": \"d8697c33-1649-4650-b731-7b25e38dd6b3\"}, {\"type\": \"details_block\", \"value\": {\"summary\": \"How can I contribute to BakeryDemo?\", \"content\": \"<p data-block-key=\\\"s8djq\\\">We welcome contributions to BakeryDemo! You can find detailed guidelines and instructions on how to contribute in our <a href=\\\"https://github.com/wagtail/bakerydemo/blob/main/CONTRIBUTING.md\\\">BakeryDemo Contribution Guide</a>.</p>\", \"open\": false}, \"id\": \"c3524098-d468-46b5-a225-db92e7e6b742\"}, {\"type\": \"details_block\", \"value\": {\"summary\": \"How can I contribute to the Wagtail project?\", \"content\": \"<p data-block-key=\\\"nc97k\\\">If you are interested in contributing to the Wagtail project itself, you can find information on how to get involved and contribute in the official <a href=\\\"https://docs.wagtail.org/en/latest/contributing/index.html\\\">Wagtail Contribution Guide</a>.</p>\", \"open\": false}, \"id\": \"54152127-065d-40e9-94ec-5506ce500675\"}]"
     }
   },
   {

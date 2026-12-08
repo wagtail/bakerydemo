@@ -1294,6 +1294,27 @@ footer {
   text-shadow: 0 0 7px var(--shadow-black);
 }
 
+.details-block {
+  margin-bottom: 1rem;
+  background-color: var(--cream);
+  padding: 1rem;
+  border: 1px solid var(--border-grey);
+}
+
+.details-block summary {
+  display: list-item;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.details-block .details-content {
+  padding-top: 0.5rem;
+}
+
+.details-block .rich-text > :last-child {
+  margin-bottom: 0;
+}
+
 @media (min-width: 992px) {
   .bread-detail__meta {
     background-color: var(--cream);
