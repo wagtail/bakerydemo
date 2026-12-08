@@ -8,10 +8,12 @@ from wagtail.admin.panels import FieldPanel, MultipleChooserPanel
 from wagtail.api import APIField
 from wagtail.contrib.routable_page.models import RoutablePageMixin, route
 from wagtail.fields import StreamField
+from wagtail.images.api.fields import ImageRenditionField
 from wagtail.models import Orderable, Page
 from wagtail.search import index
 
 from bakerydemo.base.blocks import BaseStreamBlock
+from bakerydemo.base.markdown import MarkdownPageMixin
 
 
 class BlogPersonRelationship(Orderable, models.Model):
@@ -33,7 +35,7 @@ class BlogPersonRelationship(Orderable, models.Model):
 
     api_fields = [
         APIField("page"),
-        APIField("person"),
+        APIField("person", writable=True),
     ]
 
 
@@ -49,7 +51,7 @@ class BlogPageTag(TaggedItemBase):
     )
 
 
-class BlogPage(Page):
+class BlogPage(MarkdownPageMixin, Page):
     """
     A Blog Page
 
@@ -92,17 +94,31 @@ class BlogPage(Page):
     ]
 
     search_fields = Page.search_fields + [
+        index.SearchField("introduction"),
+        index.SearchField("subtitle"),
         index.SearchField("body"),
     ]
 
     api_fields = [
-        APIField("introduction"),
-        APIField("image"),
-        APIField("body"),
-        APIField("subtitle"),
+        APIField("introduction", writable=True),
+        APIField("image", writable=True),
+        APIField("body", writable=True),
+        APIField("subtitle", writable=True),
         APIField("tags"),
-        APIField("date_published"),
-        APIField("blog_person_relationship"),
+        APIField("date_published", writable=True),
+        APIField("blog_person_relationship", writable=True),
+        APIField(
+            "image_hero",
+            serializer=ImageRenditionField("fill-1920x600", source="image"),
+        ),
+        APIField(
+            "image_listing",
+            serializer=ImageRenditionField("fill-322x247", source="image"),
+        ),
+        APIField(
+            "image_picture_card",
+            serializer=ImageRenditionField("fill-433x487", source="image"),
+        ),
     ]
 
     def authors(self):
@@ -168,8 +184,8 @@ class BlogIndexPage(RoutablePageMixin, Page):
     ]
 
     api_fields = [
-        APIField("introduction"),
-        APIField("image"),
+        APIField("introduction", writable=True),
+        APIField("image", writable=True),
     ]
 
     # Specifies that only BlogPage objects can live under this index page
@@ -184,7 +200,7 @@ class BlogIndexPage(RoutablePageMixin, Page):
     # date that they were published
     # https://docs.wagtail.org/en/stable/getting_started/tutorial.html#overriding-context
     def get_context(self, request):
-        context = super(BlogIndexPage, self).get_context(request)
+        context = super().get_context(request)
         context["posts"] = (
             BlogPage.objects.descendant_of(self).live().order_by("-date_published")
         )
@@ -201,7 +217,7 @@ class BlogIndexPage(RoutablePageMixin, Page):
             tag = Tag.objects.get(slug=tag)
         except Tag.DoesNotExist:
             if tag:
-                msg = 'There are no blog posts tagged with "{}"'.format(tag)
+                msg = f'There are no blog posts tagged with "{tag}"'
                 messages.add_message(request, messages.INFO, msg)
             return redirect(self.url)
 

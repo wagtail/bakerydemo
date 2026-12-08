@@ -1,5 +1,6 @@
 from django.utils.functional import cached_property
 from wagtail.blocks import (
+    BooleanBlock,
     CharBlock,
     ChoiceBlock,
     RichTextBlock,
@@ -12,8 +13,16 @@ from wagtail.images import get_image_model
 from wagtail.images.blocks import ImageChooserBlock
 
 
-def get_image_api_representation(image):
-    return {
+def get_image_api_representation(image, filter_spec=None):
+    """
+    Build the API representation for an image used in a StreamField block.
+
+    When ``filter_spec`` is provided, also serialise a ``meta.rendition`` with
+    the details of the rendered image (same keys as ``ImageRenditionField``).
+    """
+    if image is None:
+        return None
+    representation = {
         "id": image.pk,
         "title": image.title,
         "meta": {
@@ -21,6 +30,16 @@ def get_image_api_representation(image):
             "download_url": image.file.url,
         },
     }
+    if filter_spec:
+        rendition = image.get_rendition(filter_spec)
+        representation["meta"]["rendition"] = {
+            "url": rendition.url,
+            "full_url": rendition.full_url,
+            "width": rendition.width,
+            "height": rendition.height,
+            "alt": rendition.alt,
+        }
+    return representation
 
 
 class CaptionedImageBlock(StructBlock):
@@ -47,7 +66,7 @@ class CaptionedImageBlock(StructBlock):
 
     def get_api_representation(self, value, context=None):
         data = super().get_api_representation(value, context)
-        data["image"] = get_image_api_representation(value["image"])
+        data["image"] = get_image_api_representation(value["image"], "fill-600x338")
         return data
 
     class Meta:
@@ -59,13 +78,12 @@ class CaptionedImageBlock(StructBlock):
 
 class HeadingBlock(StructBlock):
     """
-    Custom `StructBlock` that allows the user to select h2 - h4 sizes for headers
+    Custom `StructBlock` that allows the user to select h2 - h4 sizes for headings
     """
 
     heading_text = CharBlock(classname="title", required=True)
     size = ChoiceBlock(
         choices=[
-            ("", "Select a header size"),
             ("h2", "H2"),
             ("h3", "H3"),
             ("h4", "H4"),
@@ -126,6 +144,23 @@ class BlockQuote(StructBlock):
         description = "A quote with an optional attribution"
 
 
+class DetailsBlock(StructBlock):
+    summary = CharBlock()
+    content = RichTextBlock()
+    open = BooleanBlock(
+        required=False, default=False, help_text="Show the content when the page loads."
+    )
+
+    class Meta:
+        icon = "collapse-down"
+        template = "blocks/details_block.html"
+        preview_value = {
+            "summary": "How should I store fresh bread?",
+            "content": "<p>Freeze sliced bread if you won’t finish it in a few days.</p>",
+        }
+        description = "Collapsible content with a visible summary"
+
+
 # StreamBlocks
 class BaseStreamBlock(StreamBlock):
     """
@@ -158,3 +193,4 @@ class BaseStreamBlock(StreamBlock):
         preview_value="https://www.youtube.com/watch?v=mwrGSfiB1Mg",
         description="An embedded video or other media",
     )
+    details_block = DetailsBlock()

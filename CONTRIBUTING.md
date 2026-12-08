@@ -2,7 +2,7 @@
 
 Thank you for your interest in improving this project! There are many ways to contribute - see the [Wagtail contributing documentation](https://docs.wagtail.org/en/latest/contributing/index.html) for some suggestions.
 
-To contribute, first fork the repository then clone your copy:
+To contribute, first fork the repository, then clone your copy:
 
 ```bash
 git clone git@github.com:your-username/bakerydemo.git
@@ -23,6 +23,12 @@ Our `Makefile` has ready-made commands for common needs:
 ```bash
 make lint - check style with ruff, sort python with ruff, indent html, and lint frontend css/js
 make format - enforce a consistent code style across the codebase, sort python files with ruff and fix frontend css/js
+```
+
+You can install the Git hooks locally with [prek](https://github.com/j178/prek) so the configured checks run before each commit:
+
+```bash
+prek install
 ```
 
 You can also run the project test suite with:
