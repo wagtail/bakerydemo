@@ -1,11 +1,17 @@
+from django.forms import CheckboxSelectMultiple, RadioSelect
+from django.utils.functional import classproperty
+from django_filters.filters import ModelChoiceFilter, ModelMultipleChoiceFilter
 from wagtail.admin.filters import WagtailFilterSet
 from wagtail.admin.panels import FieldPanel
+from wagtail.admin.ui.tables import Column
+from wagtail.admin.views.pages.listing import PageFilterSet
 from wagtail.admin.viewsets.model import ModelViewSet
+from wagtail.admin.viewsets.pages import PageListingViewSet
 from wagtail.snippets.models import register_snippet
 from wagtail.snippets.views.snippets import SnippetViewSet, SnippetViewSetGroup
 
 from bakerydemo.base.filters import RevisionFilterSetMixin
-from bakerydemo.breads.models import BreadIngredient, BreadType, Country
+from bakerydemo.breads.models import BreadIngredient, BreadPage, BreadType, Country
 
 
 class BreadIngredientFilterSet(RevisionFilterSetMixin, WagtailFilterSet):
@@ -22,6 +28,7 @@ class BreadIngredientSnippetViewSet(SnippetViewSet):
     search_fields = ("name",)
     filterset_class = BreadIngredientFilterSet
     inspect_view_enabled = True
+    menu_order = 999  # will place it last.
 
 
 class BreadTypeFilterSet(RevisionFilterSetMixin, WagtailFilterSet):
@@ -50,6 +57,37 @@ class CountryModelViewSet(ModelViewSet):
     ]
 
 
+class BreadPageFilterSet(PageFilterSet):
+    origin = ModelChoiceFilter(queryset=Country.objects.all(), widget=RadioSelect)
+    bread_type = ModelMultipleChoiceFilter(
+        queryset=BreadType.objects.all(),
+        widget=CheckboxSelectMultiple,
+    )
+    ingredients = ModelMultipleChoiceFilter(
+        queryset=BreadIngredient.objects.all(),
+        widget=CheckboxSelectMultiple,
+    )
+
+    class Meta:
+        model = BreadPage
+        fields = []
+
+
+class BreadPageListingViewSet(PageListingViewSet):
+    menu_icon = "folder-open-inverse"
+    menu_label = "Bread pages"
+    model = BreadPage
+    filterset_class = BreadPageFilterSet
+
+    @classproperty
+    def columns(cls):
+        # Replace the parent column with a custom origin column
+        origin_column = Column("origin", sort_key="origin", width="12%")
+        return [
+            col if col.name != "parent" else origin_column for col in super().columns
+        ]
+
+
 # We want to group several snippets together in the admin menu.
 # This is done by defining a SnippetViewSetGroup class that contains a list of
 # SnippetViewSet classes.
@@ -60,10 +98,11 @@ class CountryModelViewSet(ModelViewSet):
 # See the documentation for SnippetViewSet for more details.
 # https://docs.wagtail.org/en/stable/reference/viewsets.html#snippetviewsetgroup
 class BreadMenuGroup(SnippetViewSetGroup):
-    menu_label = "Bread Categories"
+    menu_label = "Breads"
     menu_icon = "suitcase"  # change as required
     menu_order = 200  # will put in 3rd place (000 being 1st, 100 2nd)
     items = (
+        BreadPageListingViewSet("bread_pages"),
         BreadIngredientSnippetViewSet,
         BreadTypeSnippetViewSet,
         CountryModelViewSet,

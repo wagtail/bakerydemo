@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "repository": "https://github.com/wagtail/bakerydemo",
   "private": true,
-  "engines": {
-    "node": ">=22"
+  "devEngines": {
+    "packageManager": {
+      "name": "npm"
+    }
   },
   "devDependencies": {
-    "eslint": "^8.55.0",
-    "prettier": "^3.1.0",
-    "stylelint": "^15.11.0",
-    "stylelint-config-standard": "^34.0.0"
+    "@eslint/js": "^9.39.2",
+    "@wagtail/stylelint-config-wagtail": "^2.0.0",
+    "eslint": "^9.39.2",
+    "globals": "^16.5.0",
+    "prettier": "^3.8.3",
+    "stylelint": "^17.13.0"
   },
   "scripts": {
     "fix:js": "eslint --ext .js --fix .",

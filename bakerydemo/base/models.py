@@ -21,6 +21,7 @@ from wagtail.contrib.settings.models import (
     register_setting,
 )
 from wagtail.fields import RichTextField, StreamField
+from wagtail.images.api.fields import ImageRenditionField
 from wagtail.images.models import Image
 from wagtail.models import (
     Collection,
@@ -113,6 +114,7 @@ class Person(
         index.SearchField("first_name"),
         index.SearchField("last_name"),
         index.FilterField("job_title"),
+        index.SearchField("job_title"),
         index.AutocompleteField("first_name"),
         index.AutocompleteField("last_name"),
     ]
@@ -122,23 +124,26 @@ class Person(
         APIField("last_name"),
         APIField("job_title"),
         APIField("image"),
+        APIField(
+            "image_avatar",
+            serializer=ImageRenditionField("fill-50x50", source="image"),
+        ),
+        APIField(
+            "image_listing",
+            serializer=ImageRenditionField("fill-180x180", source="image"),
+        ),
     ]
 
     @property
     def thumb_image(self):
-        # Returns an empty string if there is no profile pic or the rendition
-        # file can't be found.
-        try:
-            return self.image.get_rendition("fill-50x50").img_tag()
-        except:  # noqa: E722 FIXME: remove bare 'except:'
-            return ""
+        return self.image.get_rendition("fill-50x50").img_tag() if self.image else ""
 
     @property
     def preview_modes(self):
         return PreviewableMixin.DEFAULT_PREVIEW_MODES + [("blog_post", _("Blog post"))]
 
     def __str__(self):
-        return "{} {}".format(self.first_name, self.last_name)
+        return f"{self.first_name} {self.last_name}"
 
     def get_preview_template(self, request, mode_name):
         from bakerydemo.blog.models import BlogPage
@@ -255,6 +260,10 @@ class StandardPage(Page):
         APIField("introduction"),
         APIField("image"),
         APIField("body"),
+        APIField(
+            "image_hero",
+            serializer=ImageRenditionField("fill-1920x600", source="image"),
+        ),
     ]
 
 
@@ -305,7 +314,7 @@ class HomePage(Page):
     )
 
     # Promo section of the HomePage
-    promo_image = models.ForeignKey(
+    lead_image = models.ForeignKey(
         "wagtailimages.Image",
         null=True,
         blank=True,
@@ -313,10 +322,10 @@ class HomePage(Page):
         related_name="+",
         help_text="Promo image",
     )
-    promo_title = models.CharField(
+    lead_title = models.CharField(
         blank=True, max_length=255, help_text="Title to display above the promo copy"
     )
-    promo_text = RichTextField(
+    lead_text = RichTextField(
         null=True, blank=True, max_length=1000, help_text="Write some promotional copy"
     )
 
@@ -328,7 +337,7 @@ class HomePage(Page):
     featured_section_1_title = models.CharField(
         blank=True,
         max_length=255,
-        help_text="Title to display above the featured section 1",
+        help_text="Heading for the first featured section",
     )
     featured_section_1 = models.ForeignKey(
         "wagtailcore.Page",
@@ -344,7 +353,7 @@ class HomePage(Page):
     featured_section_2_title = models.CharField(
         blank=True,
         max_length=255,
-        help_text="Title to display above the featured section 2",
+        help_text="Heading for the second featured section",
     )
     featured_section_2 = models.ForeignKey(
         "wagtailcore.Page",
@@ -360,7 +369,7 @@ class HomePage(Page):
     featured_section_3_title = models.CharField(
         blank=True,
         max_length=255,
-        help_text="Title to display above the featured section 3",
+        help_text="Heading for the third featured section",
     )
     featured_section_3 = models.ForeignKey(
         "wagtailcore.Page",
@@ -377,7 +386,7 @@ class HomePage(Page):
         MultiFieldPanel(
             [
                 FieldPanel("image"),
-                FieldPanel("hero_text"),
+                FieldPanel("hero_text", required_on_save=True),
                 MultiFieldPanel(
                     [
                         FieldPanel("hero_cta"),
@@ -387,15 +396,18 @@ class HomePage(Page):
             ],
             heading="Hero section",
         ),
-        HelpPanel("This is a help panel"),
+        HelpPanel(
+            "Use the sections below to configure "
+            "the homepage hero, promo, and featured sections."
+        ),
         MultiFieldPanel(
             [
-                FieldPanel("promo_image"),
-                FieldPanel("promo_title"),
-                FieldPanel("promo_text"),
+                FieldPanel("lead_image"),
+                FieldPanel("lead_title"),
+                FieldPanel("lead_text"),
             ],
             heading="Promo section",
-            help_text="This is just a help text",
+            help_text="Configure the lead image, title and text for the promotional section.",
         ),
         FieldPanel("body"),
         MultiFieldPanel(
@@ -429,15 +441,23 @@ class HomePage(Page):
         APIField("hero_cta"),
         APIField("hero_cta_link"),
         APIField("body"),
-        APIField("promo_image"),
-        APIField("promo_title"),
-        APIField("promo_text"),
+        APIField("lead_image"),
+        APIField("lead_title"),
+        APIField("lead_text"),
         APIField("featured_section_1_title"),
         APIField("featured_section_1"),
         APIField("featured_section_2_title"),
         APIField("featured_section_2"),
         APIField("featured_section_3_title"),
         APIField("featured_section_3"),
+        APIField(
+            "image_hero",
+            serializer=ImageRenditionField("fill-1920x900", source="image"),
+        ),
+        APIField(
+            "lead_image_promo",
+            serializer=ImageRenditionField("fill-590x413", source="lead_image"),
+        ),
     ]
 
     def __str__(self):
@@ -489,6 +509,10 @@ class GalleryPage(Page):
         APIField("image"),
         APIField("body"),
         APIField("collection"),
+        APIField(
+            "image_hero",
+            serializer=ImageRenditionField("fill-1920x600", source="image"),
+        ),
     ]
 
 
@@ -528,8 +552,8 @@ class FormPage(AbstractEmailForm):
             [
                 FieldRowPanel(
                     [
-                        FieldPanel("from_address"),
-                        FieldPanel("to_address"),
+                        FieldPanel("from_address", permission="superuser"),
+                        FieldPanel("to_address", permission="superuser"),
                     ]
                 ),
                 FieldPanel("subject"),
@@ -546,6 +570,10 @@ class FormPage(AbstractEmailForm):
         APIField("image"),
         APIField("body"),
         APIField("thank_you_text"),
+        APIField(
+            "image_hero",
+            serializer=ImageRenditionField("fill-1920x600", source="image"),
+        ),
     ]
 
 
