@@ -247,8 +247,7 @@ class BreadsIndexPage(Page):
     # Pagination for the index page. We use the `django.core.paginator` as any
     # standard Django app would, but the difference here being we have it as a
     # method on the model rather than within a view function
-    def paginate(self, request, queryset=None):
-        queryset = queryset or self.get_breads()
+    def paginate(self, request):
         page = request.GET.get("page")
         paginator = Paginator(self.get_breads(), 12)
         try:
@@ -264,9 +263,6 @@ class BreadsIndexPage(Page):
     def get_context(self, request):
         context = super().get_context(request)
 
-        # BreadPage objects (get_breads) are passed through pagination
-        breads = self.paginate(request)
-
-        context["breads"] = breads
+        context["breads"] = self.paginate(request)
 
         return context
