@@ -1,0 +1,8 @@
+{% load wagtailcore_tags %}
+
+<details class="details-block" {% if self.open %}open{% endif %}>
+    <summary>{{ self.summary }}</summary>
+    <div class="details-content">
+        {{ self.content|richtext }}
+    </div>
+</details>

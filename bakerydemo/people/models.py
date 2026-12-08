@@ -4,6 +4,7 @@ from wagtail.admin.panels import FieldPanel
 from wagtail.api import APIField
 from wagtail.blocks import ChoiceBlock, StructBlock, StructValue, URLBlock
 from wagtail.fields import StreamField
+from wagtail.images.api.fields import ImageRenditionField
 from wagtail.models import Page
 from wagtail.search import index
 
@@ -97,10 +98,18 @@ class PersonPage(Page):
         APIField("body"),
         APIField("location"),
         APIField("social_links"),
+        APIField(
+            "image_hero",
+            serializer=ImageRenditionField("fill-1920x600", source="image"),
+        ),
+        APIField(
+            "image_listing",
+            serializer=ImageRenditionField("fill-180x180", source="image"),
+        ),
     ]
 
     def get_context(self, request):
-        context = super(PersonPage, self).get_context(request)
+        context = super().get_context(request)
 
         platform_block = SocialMediaBlock().child_blocks["platform"]
         platform_labels = dict(platform_block.field.choices)
@@ -179,7 +188,7 @@ class PeopleIndexPage(Page):
     # Returns the above to the get_context method that is used to populate the
     # template
     def get_context(self, request):
-        context = super(PeopleIndexPage, self).get_context(request)
+        context = super().get_context(request)
 
         # PersonPage objects (get_people) are passed through pagination
         people = self.paginate(request, self.get_people())

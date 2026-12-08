@@ -32,6 +32,12 @@ each detail view
   --dark-brown: #553801;
   --orange: #c55302;
   --dark-orange: #833701;
+  --black: #000;
+  --transparent-black: rgb(0 0 0 / 0%);
+  --shadow-black: rgb(0 0 0 / 50%);
+  --overlay-black: rgb(0 0 0 / 60%);
+  --bright-orange: #eb7400;
+  --light-grey: #e3e3e3;
   --font--primary: 'Marcellus', serif;
   /* stylelint-disable */
   --font--secondary:
@@ -41,6 +47,24 @@ each detail view
   /* stylelint-enable */
   --font-sm: 1rem;
   --font-md: 1.125rem;
+  --text-on-media: #fff;
+}
+
+/* stylelint-disable-next-line selector-attribute-name-disallowed-list */
+:root[data-theme='dark'] {
+  --dark: #f1f4f8;
+  --grey: #acb5c0;
+  --border-grey: #3e4855;
+  --transparent-border: rgb(164 180 201 / 30%);
+  --white: #11161d;
+  --cream: #1a222d;
+  --light-brown: #c8b083;
+  --mid-brown: #f0b45d;
+  --dark-brown: #ffe0b0;
+  --orange: #f0b45d;
+  --dark-orange: #ffd29b;
+  --text-on-media: #fff;
+  color-scheme: dark;
 }
 
 html {
@@ -52,7 +76,6 @@ html {
 }
 
 /* Body */
-
 body {
   font-family: var(--font--secondary);
   font-size: 1rem;
@@ -76,7 +99,6 @@ body.no-scroll {
 }
 
 /* Headings and Paragraphs */
-
 h1,
 h2,
 h3 {
@@ -157,7 +179,7 @@ ul {
 }
 
 .hero h1 {
-  color: var(--white);
+  color: var(--text-on-media);
   position: relative;
 }
 
@@ -169,7 +191,6 @@ ul {
 }
 
 /* Links, Lists, Figures */
-
 a,
 a:focus,
 a:visited {
@@ -319,12 +340,20 @@ caption {
   width: 100%;
   height: 100%;
   bottom: 0;
-  background: linear-gradient(0deg, #000 11.33%, rgb(0 0 0 / 0%) 100%);
+  background: linear-gradient(
+    0deg,
+    var(--black) 11.33%,
+    var(--transparent-black) 100%
+  );
 }
 
 @media (min-width: 768px) {
   .hero-gradient-mask {
-    background: linear-gradient(90deg, #000 11.33%, rgb(0 0 0 / 0%) 100%);
+    background: linear-gradient(
+      90deg,
+      var(--black) 11.33%,
+      var(--transparent-black) 100%
+    );
   }
 }
 
@@ -344,7 +373,7 @@ caption {
 }
 
 .hero__title {
-  color: var(--white);
+  color: var(--text-on-media);
   font-weight: 400;
   font-size: 2.875rem;
   line-height: 1.09;
@@ -605,6 +634,7 @@ caption {
   position: absolute;
   right: 13px;
   top: 13px;
+  color: var(--dark);
 }
 
 @media (min-width: 768px) {
@@ -614,11 +644,29 @@ caption {
 }
 
 .navigation__search-input {
+  background-color: var(--white);
   color: var(--dark);
   font-size: var(--font-sm);
   line-height: 1.5;
   border: 1px solid var(--dark);
   padding: 10px;
+}
+
+.navigation__theme-toggle {
+  appearance: none;
+  margin: 0 0 0 10px;
+  border: 1px solid var(--dark);
+  background-color: var(--white);
+  color: var(--dark);
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.navigation__theme-toggle:hover,
+.navigation__theme-toggle:focus {
+  background-color: var(--dark);
+  color: var(--white);
 }
 
 .navigation__items {
@@ -638,11 +686,15 @@ caption {
 
   .navigation__search {
     display: block;
-    margin: 0 0 0 auto;
+    margin: 0 0 0 10px;
   }
 
   .navigation__items {
     padding: 0 0 0 20px;
+  }
+
+  .navigation__theme-toggle {
+    margin: 0 0 0 auto;
   }
 }
 
@@ -678,6 +730,7 @@ caption {
 
 /* N.B. We're overriding Bootstrap's default nav styles here,
    these rules set what the currently active nav tab looks like. */
+
 .navigation__items > li.active > a,
 .navigation__items > li.active > a:focus,
 .navigation__items > li.active > a:hover {
@@ -841,13 +894,10 @@ footer {
 }
 
 .breadcrumb__chevron-icon {
+  color: var(--dark);
   width: 8px;
   height: 16px;
   margin: 0 10px;
-}
-
-.breadcrumb__chevron-icon path {
-  fill: var(--dark);
 }
 
 .breadcrumb a,
@@ -1026,7 +1076,7 @@ footer {
 
 .blog-list-item .image {
   overflow: hidden;
-  background-color: #eb7400;
+  background-color: var(--bright-orange);
   flex: 1 0 auto;
 }
 
@@ -1039,9 +1089,9 @@ footer {
 .blog-list-item .text {
   background: linear-gradient(
     to bottom,
-    rgb(0 0 0 / 0%) 0%,
-    rgb(0 0 0 / 60%) 23%,
-    rgb(0 0 0 / 100%) 50%
+    var(--transparent-black) 0%,
+    var(--overlay-black) 23%,
+    var(--black) 50%
   );
   margin-top: -150px;
   padding: 20px;
@@ -1050,20 +1100,20 @@ footer {
 }
 
 .blog-list-item .text h2 {
-  color: #fff;
+  color: var(--white);
   font-weight: 200;
   margin-top: 0;
 }
 
 .blog-list-item .text p {
-  color: #e3e3e3;
+  color: var(--light-grey);
   font-size: 0.875rem;
   margin-bottom: 0;
 }
 
 .blog-list-item .footer {
-  background-color: #333;
-  color: #fff;
+  background-color: var(--dark);
+  color: var(--white);
   margin-top: 0;
   padding: 20px;
   position: relative;
@@ -1071,7 +1121,6 @@ footer {
 }
 
 /* ---- Blog Page ---- */
-
 .blog__meta {
   margin-bottom: 20px;
 }
@@ -1123,7 +1172,6 @@ footer {
 }
 
 /* ---- Gallery Page ---- */
-
 .gallery__container {
   padding-top: 40px;
   padding-bottom: 60px;
@@ -1243,7 +1291,28 @@ footer {
   color: transparent;
   user-select: none;
   cursor: help;
-  text-shadow: 0 0 7px rgb(0 0 0 / 50%);
+  text-shadow: 0 0 7px var(--shadow-black);
+}
+
+.details-block {
+  margin-bottom: 1rem;
+  background-color: var(--cream);
+  padding: 1rem;
+  border: 1px solid var(--border-grey);
+}
+
+.details-block summary {
+  display: list-item;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.details-block .details-content {
+  padding-top: 0.5rem;
+}
+
+.details-block .rich-text > :last-child {
+  margin-bottom: 0;
 }
 
 @media (min-width: 992px) {
@@ -1379,7 +1448,7 @@ input[type='radio'] {
 .homepage .home-hero .lead {
   font-family: var(--font--primary);
   font-weight: 400;
-  color: var(--white);
+  color: var(--text-on-media);
   margin: 40px auto;
   font-size: 1.625rem;
   line-height: 1.15;
@@ -1476,7 +1545,7 @@ input[type='radio'] {
 @media (min-width: 768px) {
   .homepage .promo-row {
     padding-top: 80px;
-    margin-right: -45px;
+    margin-right: -40px;
   }
 }
 
@@ -1570,11 +1639,8 @@ input[type='radio'] {
 }
 
 .homepage .featured-cards__link:hover .featured-cards__chevron-icon {
+  color: var(--dark-orange);
   transform: translateX(5px);
-}
-
-.homepage .featured-cards__link:hover .featured-cards__chevron-icon path {
-  fill: var(--dark-orange);
 }
 
 @media (min-width: 768px) {
@@ -1745,7 +1811,7 @@ input[type='radio'] {
 }
 
 .picture-card__title {
-  color: var(--white);
+  color: var(--text-on-media);
   font-family: var(--font--primary);
   font-size: 1.625rem;
   line-height: 1.15;
@@ -1768,7 +1834,11 @@ input[type='radio'] {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / 0%) 0%, #000 67.69%);
+  background: linear-gradient(
+    180deg,
+    var(--transparent-black) 0%,
+    var(--black) 67.69%
+  );
   z-index: 2;
 }
 
@@ -1987,7 +2057,6 @@ input[type='radio'] {
 /* #endregion */
 
 /* #region ---- Location Card ---- */
-
 .location-card {
   display: flex;
   flex-direction: column;
@@ -2074,7 +2143,6 @@ input[type='radio'] {
 /* #endregion */
 
 /* Utilities */
-
 .u-sr-only {
   position: absolute;
   width: 1px;
@@ -2088,7 +2156,6 @@ input[type='radio'] {
 }
 
 /* Block previews */
-
 .block-preview {
   padding: 1rem;
 }
