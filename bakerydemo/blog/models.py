@@ -15,6 +15,7 @@ from wagtail.search import index
 from bakerydemo.base.blocks import BaseStreamBlock
 from bakerydemo.base.markdown import MarkdownPageMixin
 
+
 class BlogPersonRelationship(Orderable, models.Model):
     """
     This defines the relationship between the `Person` within the `base`
@@ -239,10 +240,11 @@ class BlogIndexPage(RoutablePageMixin, Page):
     # Returns the list of Tags for all child posts of this BlogPage.
     def get_child_tags(self):
         posts = self.get_posts()
-        tags = (
-            Tag.objects.filter(
-                blog_blogpagetag_items__content_object__in=posts,
-            )
-            .distinct()
-        )
-        return sorted(tags, key=lambda t: t.name)
+        tags = Tag.objects.filter(
+            blog_blogpagetag_items__content_object__in=posts,
+        ).distinct()
+        base_url = self.url
+        tags = sorted(tags, key=lambda tag: tag.name.lower())
+        for tag in tags:
+            tag.url = f"{base_url}tags/{tag.slug}/"
+        return tags
