@@ -18,12 +18,12 @@
     "stylelint": "^17.13.0"
   },
   "scripts": {
-    "fix:js": "eslint --ext .js --fix .",
+    "fix:js": "eslint --ext .js,.mjs --fix .",
     "fix:css": "stylelint --fix **/*.css",
-    "format": "prettier --write \"**/?(.)*.{css,js,json,yaml,yml}\"",
-    "lint:js": "eslint --ext .js --report-unused-disable-directives .",
+    "format": "prettier --write \"**/?(.)*.{css,js,mjs,json,yaml,yml}\"",
+    "lint:js": "eslint --ext .js,.mjs --report-unused-disable-directives .",
     "lint:css": "stylelint **/*.css",
-    "lint:format": "prettier --check \"**/?(.)*.{css,js,json,yaml,yml}\"",
+    "lint:format": "prettier --check \"**/?(.)*.{css,js,mjs,json,yaml,yml}\"",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:format",
     "test:e2e": "playwright test"
   }
