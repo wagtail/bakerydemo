@@ -282,6 +282,7 @@ WAGTAIL_CONTENT_LANGUAGES = LANGUAGES = [
 ]
 
 WAGTAILIMAGES_AVIF_QUALITY = 60
+WAGTAILIMAGES_EXTENSIONS = ["avif", "gif", "jpg", "jpeg", "png", "webp", "svg"]
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "changeme")
 
