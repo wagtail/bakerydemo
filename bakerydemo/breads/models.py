@@ -6,6 +6,7 @@ from modelcluster.fields import ParentalManyToManyField
 from wagtail.admin.panels import FieldPanel, MultiFieldPanel
 from wagtail.api import APIField
 from wagtail.fields import StreamField
+from wagtail.images.api.fields import ImageRenditionField
 from wagtail.models import DraftStateMixin, Orderable, Page, RevisionMixin
 from wagtail.search import index
 
@@ -169,6 +170,7 @@ class BreadPage(Page):
     ]
 
     search_fields = Page.search_fields + [
+        index.SearchField("introduction"),
         index.SearchField("body"),
     ]
 
@@ -181,6 +183,14 @@ class BreadPage(Page):
         APIField("origin"),
         APIField("bread_type"),
         APIField("ingredients"),
+        APIField(
+            "image_hero",
+            serializer=ImageRenditionField("fill-1920x600", source="image"),
+        ),
+        APIField(
+            "image_listing",
+            serializer=ImageRenditionField("fill-180x180", source="image"),
+        ),
     ]
 
     @property
@@ -237,7 +247,7 @@ class BreadsIndexPage(Page):
     # Pagination for the index page. We use the `django.core.paginator` as any
     # standard Django app would, but the difference here being we have it as a
     # method on the model rather than within a view function
-    def paginate(self, request, *args):
+    def paginate(self, request):
         page = request.GET.get("page")
         paginator = Paginator(self.get_breads(), 12)
         try:
@@ -251,11 +261,8 @@ class BreadsIndexPage(Page):
     # Returns the above to the get_context method that is used to populate the
     # template
     def get_context(self, request):
-        context = super(BreadsIndexPage, self).get_context(request)
+        context = super().get_context(request)
 
-        # BreadPage objects (get_breads) are passed through pagination
-        breads = self.paginate(request, self.get_breads())
-
-        context["breads"] = breads
+        context["breads"] = self.paginate(request)
 
         return context

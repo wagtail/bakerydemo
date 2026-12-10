@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/stable/ref/settings/
 import os
 
 import dj_database_url
+from django.utils.csp import CSP
 
 # Build paths inside the project like this: os.path.join(PROJECT_DIR, ...)
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -52,6 +53,7 @@ INSTALLED_APPS = [
     "wagtail.search",
     "wagtail.admin",
     "wagtail.api.v2",
+    "wagtail.api.v3",
     "wagtail.locales",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
@@ -75,14 +77,19 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    "whitenoise.runserver_nostatic",  # Must be before `django.contrib.staticfiles`
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
+    "bakerydemo.people",
 ]
 
 MIDDLEWARE = [
     # Uncomment to enable django-debug-toolbar
     # "debug_toolbar.middleware.DebugToolbarMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    # Serve static files in production and development.
+    # https://whitenoise.readthedocs.io/en/stable/django.html
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -122,11 +129,15 @@ WSGI_APPLICATION = "bakerydemo.wsgi.application"
 
 if "DATABASE_URL" in os.environ:
     DATABASES = {"default": dj_database_url.config(conn_max_age=500)}
+    if os.environ["DATABASE_URL"].startswith("postgres://"):
+        INSTALLED_APPS.append("django.contrib.postgres")
 else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": os.path.join(BASE_DIR, "bakerydemodb"),
+            "NAME": os.path.join(
+                BASE_DIR, os.environ.get("DATABASE_NAME", "bakerydemodb")
+            ),
         }
     }
 
@@ -180,6 +191,10 @@ STATIC_URL = "/static/"
 MEDIA_ROOT = os.path.join(PROJECT_DIR, "media")
 MEDIA_URL = "/media/"
 
+# Serve files such as robots.txt at the site root.
+# https://whitenoise.readthedocs.io/en/stable/django.html#whitenoise-root
+WHITENOISE_ROOT = os.path.join(BASE_DIR, "public")
+
 # Default storage settings, with the staticfiles storage updated.
 # See https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-STORAGES
 STORAGES = {
@@ -192,6 +207,55 @@ STORAGES = {
     # See https://docs.djangoproject.com/en/stable/ref/contrib/staticfiles/#manifeststaticfilesstorage
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage",
+    },
+}
+
+# Logging
+# This logging is configured to be used with Sentry and console logs. Console
+# logs are widely used by platforms offering Docker deployments, e.g. Heroku.
+# We use Sentry to only send error logs so we're notified about errors that are
+# not Python exceptions.
+# We do not use default mail or file handlers because they are of no use for
+# us.
+# https://docs.djangoproject.com/en/stable/topics/logging/
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        # Send logs with at least INFO level to the console.
+        "console": {
+            "level": "INFO",
+            "class": "logging.StreamHandler",
+            "formatter": "verbose",
+        },
+    },
+    "formatters": {
+        "verbose": {
+            "format": "[%(asctime)s][%(process)d][%(levelname)s][%(name)s] %(message)s"
+        }
+    },
+    "loggers": {
+        "wagtailkit_repo_name": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "wagtail": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "django.request": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "django.security": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "xff": {"handlers": ["console"], "level": "WARNING", "propagate": False},
     },
 }
 
@@ -213,43 +277,50 @@ WAGTAIL_I18N_ENABLED = True
 
 WAGTAIL_CONTENT_LANGUAGES = LANGUAGES = [
     ("en", "English"),
-    ("de", "Deutsch"),
-    ("ar", "العربيّة"),
+    ("de", "German"),
+    ("ar", "Arabic"),
 ]
 
 WAGTAILIMAGES_AVIF_QUALITY = 60
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "changeme")
 
-# Content Security policy settings
-# http://django-csp.readthedocs.io/en/latest/configuration.html
-
-# Only enable CSP when enabled through environment variables.
+# Content Security Policy
+# https://docs.djangoproject.com/en/6.0/howto/csp/
 if "CSP_DEFAULT_SRC" in os.environ:
-    MIDDLEWARE.append("csp.middleware.CSPMiddleware")
+    MIDDLEWARE.append("django.middleware.csp.ContentSecurityPolicyMiddleware")
+    TEMPLATES[0]["OPTIONS"]["context_processors"].append(
+        "django.template.context_processors.csp"
+    )
 
-    # Only report violations, don't enforce policy
-    CSP_REPORT_ONLY = True
+    CSP_ENV_VARS = {
+        "default-src": "CSP_DEFAULT_SRC",
+        "script-src": "CSP_SCRIPT_SRC",
+        "style-src": "CSP_STYLE_SRC",
+        "img-src": "CSP_IMG_SRC",
+        "media-src": "CSP_MEDIA_SRC",
+        "connect-src": "CSP_CONNECT_SRC",
+        "font-src": "CSP_FONT_SRC",
+        "base-uri": "CSP_BASE_URI",
+        "object-src": "CSP_OBJECT_SRC",
+        "frame-src": "CSP_FRAME_SRC",
+        "form-action": "CSP_FORM_ACTION",
+        "manifest-src": "CSP_MANIFEST_SRC",
+        "report-uri": "CSP_REPORT_URI",
+    }
+    # Keep the quotes around CSP keywords such as 'self' and 'none'.
+    csp_config = {
+        directive: [source.strip() for source in os.environ[env_var].split(",")]
+        for directive, env_var in CSP_ENV_VARS.items()
+        if env_var in os.environ
+    }
 
-    # The “special” source values of 'self', 'unsafe-inline', 'unsafe-eval', and 'none' must be quoted!
-    # e.g.: CSP_DEFAULT_SRC = "'self'" Without quotes they will not work as intended.
+    # Allow the inline theme script and retain the default-src fallback.
+    csp_config.setdefault("script-src", csp_config["default-src"].copy()).append(
+        CSP.NONCE
+    )
 
-    CSP_DEFAULT_SRC = os.environ.get("CSP_DEFAULT_SRC").split(",")
-    if "CSP_SCRIPT_SRC" in os.environ:
-        CSP_SCRIPT_SRC = os.environ.get("CSP_SCRIPT_SRC").split(",")
-    if "CSP_STYLE_SRC" in os.environ:
-        CSP_STYLE_SRC = os.environ.get("CSP_STYLE_SRC").split(",")
-    if "CSP_IMG_SRC" in os.environ:
-        CSP_IMG_SRC = os.environ.get("CSP_IMG_SRC").split(",")
-    if "CSP_CONNECT_SRC" in os.environ:
-        CSP_CONNECT_SRC = os.environ.get("CSP_CONNECT_SRC").split(",")
-    if "CSP_FONT_SRC" in os.environ:
-        CSP_FONT_SRC = os.environ.get("CSP_FONT_SRC").split(",")
-    if "CSP_BASE_URI" in os.environ:
-        CSP_BASE_URI = os.environ.get("CSP_BASE_URI").split(",")
-    if "CSP_OBJECT_SRC" in os.environ:
-        CSP_OBJECT_SRC = os.environ.get("CSP_OBJECT_SRC").split(",")
-    if "CSP_FRAME_SRC" in os.environ:
-        CSP_FRAME_SRC = os.environ.get("CSP_FRAME_SRC").split(",")
-    if "CSP_REPORT_URI" in os.environ:
-        CSP_REPORT_URI = os.environ.get("CSP_REPORT_URI")
+    if os.environ.get("CSP_REPORT_ONLY", "true").strip().lower() == "true":
+        SECURE_CSP_REPORT_ONLY = csp_config
+    else:
+        SECURE_CSP = csp_config
