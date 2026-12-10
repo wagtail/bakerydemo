@@ -1,3 +1,4 @@
+from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from wagtail.models import Page, Site
@@ -6,12 +7,16 @@ from bakerydemo.blog.models import BlogPage
 from bakerydemo.breads.models import BreadPage
 from bakerydemo.locations.models import LocationPage
 from bakerydemo.recipes.models import RecipePage
-from django.core.management import call_command
 
-@override_settings(STORAGES={
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
-})
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
+)
 class SearchViewTest(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -37,6 +42,14 @@ class SearchViewTest(TestCase):
         root.add_child(instance=cls.bread)
         cls.bread.save_revision().publish()
 
+        cls.blog_bread = BlogPage(
+            title="Bread Book Club",
+            slug="bread-book-club",
+            introduction="bread reading",
+        )
+        root.add_child(instance=cls.blog_bread)
+        cls.blog_bread.save_revision().publish()
+
         cls.location = LocationPage(
             title="Maputo Bakery",
             slug="maputo-bakery",
@@ -45,7 +58,7 @@ class SearchViewTest(TestCase):
         )
         root.add_child(instance=cls.location)
         cls.location.save_revision().publish()
-        
+
         call_command("update_index", verbosity=0)
 
     def test_search_returns_200(self):
@@ -77,12 +90,12 @@ class SearchViewTest(TestCase):
         self.assertContains(response, "Maputo Bakery")
 
     def test_fallback_search_preserves_ordering(self):
-        """Merged fallback results should preserve the intended ID ordering via Case/When."""
+        """Merged fallback results should retain their model-group ordering."""
         response = self.client.get(reverse("search"), {"q": "bread"})
         self.assertEqual(response.status_code, 200)
         results = response.context["search_results"].object_list
-        ids = [p.id for p in results]
-        self.assertEqual(ids, sorted(ids, key=lambda pk: ids.index(pk)))
+        ids = [page.id for page in results]
+        self.assertEqual(ids, [self.blog_bread.id, self.bread.id])
 
     def test_search_finds_recipe_page(self):
         response = self.client.get(reverse("search"), {"q": "hot cross bun"})
