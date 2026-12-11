@@ -239,9 +239,12 @@ class BlogIndexPage(RoutablePageMixin, Page):
 
     # Returns the list of Tags for all child posts of this BlogPage.
     def get_child_tags(self):
-        tags = []
-        for post in self.get_posts():
-            # Not tags.append() because we don't want a list of lists
-            tags += post.get_tags
-        tags = sorted(set(tags))
+        posts = self.get_posts()
+        tags = Tag.objects.filter(
+            blog_blogpagetag_items__content_object__in=posts,
+        ).distinct()
+        base_url = self.url
+        tags = sorted(tags, key=lambda tag: tag.name.lower())
+        for tag in tags:
+            tag.url = f"{base_url}tags/{tag.slug}/"
         return tags
