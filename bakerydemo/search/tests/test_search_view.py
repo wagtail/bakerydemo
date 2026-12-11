@@ -77,6 +77,11 @@ class SearchViewTest(TestCase):
         response = self.client.get(reverse("search"))
         self.assertQuerySetEqual(response.context["search_results"], [])
 
+    def test_query_with_no_matches_returns_no_results(self):
+        response = self.client.get(reverse("search"), {"q": "nonexistent"})
+        self.assertEqual(response.status_code, 200)
+        self.assertQuerySetEqual(response.context["search_results"], [])
+
     def test_search_finds_blog_page(self):
         response = self.client.get(reverse("search"), {"q": "sourdough"})
         self.assertContains(response, "Sourdough Guide")
