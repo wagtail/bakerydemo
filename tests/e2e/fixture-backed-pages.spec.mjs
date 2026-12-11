@@ -16,8 +16,9 @@ test.describe('fixture-backed pages', () => {
   test('desktop search returns fixture content', async ({ page }) => {
     await page.goto('/');
 
-    await page.locator('#search-input').fill('Anadama');
-    await page.locator('#search-input').press('Enter');
+    const search = page.getByRole('textbox', { name: 'Search the bakery' });
+    await search.fill('Anadama');
+    await search.press('Enter');
 
     await expect(page).toHaveURL(/\/search\/\?q=Anadama/);
     await expect(

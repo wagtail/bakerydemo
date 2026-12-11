@@ -37,18 +37,18 @@ You can also run the project test suite with:
 ./manage.py test
 ```
 
-The browser integration tests use Playwright and the demo fixture data:
+The Playwright tests use the homepage and breads from the demo fixture. From an active Python virtual environment, use a fresh local database for the fixture load. The fixture includes the default locale and admin user.
 
 ```bash
 npm ci
 npx playwright install chromium
+export DJANGO_SETTINGS_MODULE=bakerydemo.settings.test
 ./manage.py migrate
 ./manage.py load_initial_data
 npm run test:e2e
-
-# To open HTML report run below commmand
-npx playwright show-report
 ```
+
+Open the HTML report with `npx playwright show-report`.
 
 ### Demo data management
 
