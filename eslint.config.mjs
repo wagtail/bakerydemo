@@ -3,7 +3,15 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules', 'venv', '.venv', 'bakerydemo/collect_static'],
+    ignores: [
+      'node_modules',
+      'playwright-report',
+      'test-results',
+      'uvenv',
+      'venv',
+      '.venv',
+      'bakerydemo/collect_static',
+    ],
   },
   {
     ...js.configs.recommended,
@@ -13,6 +21,17 @@ export default [
       sourceType: 'script',
       globals: {
         ...globals.browser,
+      },
+    },
+  },
+  {
+    ...js.configs.recommended,
+    files: ['**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2020,
+      sourceType: 'module',
+      globals: {
+        ...globals.node,
       },
     },
   },
