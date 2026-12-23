@@ -76,3 +76,32 @@ def get_footer_text(context):
         "footer_text": footer_text,
         "request": context["request"],
     }
+
+
+@register.inclusion_tag("base/include/footer_menu.html", takes_context=True)
+def get_footer_menu(context, menu):
+    # A destination can disappear after the menu is saved, or be incomplete
+    # during live preview. Only show sections that still have links.
+    sections = []
+    for section in menu:
+        links = []
+        for item in section.value["links"]:
+            if not item["link"]:
+                continue
+            link = item["link"][0].value
+            if (page := link.get("page")) and page.live:
+                url = page.get_url(request=context["request"])
+                title = page.title
+            elif document := link.get("document"):
+                url = document.url
+                title = document.title
+            else:
+                url = title = link.get("url")
+
+            if url:
+                links.append({"url": url, "title": item["title"] or title})
+
+        if links:
+            sections.append({"heading": section.value["heading"], "links": links})
+
+    return {"sections": sections}
