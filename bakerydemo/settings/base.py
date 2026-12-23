@@ -85,7 +85,10 @@ INSTALLED_APPS = [
 ]
 
 if DEMO_MODE == "dev":
-    INSTALLED_APPS.append("bakerydemo.dev")
+    INSTALLED_APPS += [
+        "bakerydemo.dev",
+        "bakerydemo.dev.wagtailcalendar",
+    ]
     WAGTAIL_ENABLE_UPDATE_CHECK = False
 
 MIDDLEWARE = [
