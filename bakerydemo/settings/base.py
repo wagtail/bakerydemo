@@ -37,6 +37,8 @@ ALLOWED_HOSTS = []
 
 # Application definition
 
+DEMO_MODE = os.environ.get("DEMO_MODE", "demo")
+
 INSTALLED_APPS = [
     "bakerydemo.base",
     "bakerydemo.blog",
@@ -82,6 +84,10 @@ INSTALLED_APPS = [
     "django.contrib.sitemaps",
     "bakerydemo.people",
 ]
+
+if DEMO_MODE == "dev":
+    INSTALLED_APPS.append("bakerydemo.dev")
+    WAGTAIL_ENABLE_UPDATE_CHECK = False
 
 MIDDLEWARE = [
     # Uncomment to enable django-debug-toolbar
