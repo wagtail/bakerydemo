@@ -1,0 +1,1 @@
+"""Example Wagtail admin calendar."""
