@@ -50,6 +50,12 @@ Please optimize any included images to 1200px wide with JPEG compression at 60%.
 
 Make a pull request to https://github.com/wagtail/bakerydemo
 
+### Wagtail development mode
+
+`DEMO_MODE=demo` is the default. Set `DEMO_MODE=dev` in `.env` or in the process environment to enable the development apps at startup. This mode disables Wagtail's dashboard update check.
+
+Group development examples into separate apps under `bakerydemo.dev` and register them in the `DEMO_MODE` block in `bakerydemo/settings/base.py`. Reserve these apps for content patterns and tooling that would clutter the standard demo, such as large benchmark datasets or edge-case page models for reproducing Wagtail bugs. Use the regular demo apps for examples that showcase Wagtail features to users.
+
 ### Testing Content-Security-Policy compliance in Wagtail
 
 Bakerydemo is set up in such a way that it can be used to test [Content-Security-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) compatibility in Wagtail. It uses [django-csp](https://django-csp.readthedocs.io/en/latest/index.html) to generate the appropriate [CSP HTTP header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy).
