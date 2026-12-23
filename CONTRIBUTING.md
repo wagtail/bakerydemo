@@ -37,6 +37,19 @@ You can also run the project test suite with:
 ./manage.py test
 ```
 
+The Playwright tests use the homepage and breads from the demo fixture. From an active Python virtual environment, use a fresh local database for the fixture load. The fixture includes the default locale and admin user.
+
+```bash
+npm ci
+npx playwright install chromium
+export DJANGO_SETTINGS_MODULE=bakerydemo.settings.test
+./manage.py migrate
+./manage.py load_initial_data
+npm run test:e2e
+```
+
+Open the HTML report with `npx playwright show-report`.
+
 ### Demo data management
 
 If you change content or images in this repo and need to prepare a new fixture file for export, do the following on a branch:

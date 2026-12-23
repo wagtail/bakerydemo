@@ -28,7 +28,7 @@ repos:
     hooks:
       - id: eslint
         types: [file]
-        files: \.(js)$
+        files: \.(js|mjs)$
         args: [--report-unused-disable-directives]
         additional_dependencies:
           - eslint@9.39.1

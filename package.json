@@ -10,6 +10,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.61.1",
     "@wagtail/stylelint-config-wagtail": "^2.0.0",
     "eslint": "^9.39.2",
     "globals": "^16.5.0",
@@ -17,12 +18,13 @@
     "stylelint": "^17.13.0"
   },
   "scripts": {
-    "fix:js": "eslint --ext .js --fix .",
+    "fix:js": "eslint --ext .js,.mjs --fix .",
     "fix:css": "stylelint --fix **/*.css",
-    "format": "prettier --write \"**/?(.)*.{css,js,json,yaml,yml}\"",
-    "lint:js": "eslint --ext .js --report-unused-disable-directives .",
+    "format": "prettier --write \"**/?(.)*.{css,js,mjs,json,yaml,yml}\"",
+    "lint:js": "eslint --ext .js,.mjs --report-unused-disable-directives .",
     "lint:css": "stylelint **/*.css",
-    "lint:format": "prettier --check \"**/?(.)*.{css,js,json,yaml,yml}\"",
-    "lint": "npm run lint:js && npm run lint:css && npm run lint:format"
+    "lint:format": "prettier --check \"**/?(.)*.{css,js,mjs,json,yaml,yml}\"",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:format",
+    "test:e2e": "playwright test"
   }
 }
