@@ -96,6 +96,7 @@
     "model": "base.genericsettings",
     "pk": 1,
     "fields": {
+      "footer_menu": "[{\"type\": \"section\", \"value\": {\"heading\": \"Our bakery\", \"links\": [{\"type\": \"item\", \"value\": {\"title\": \"About us\", \"link\": [{\"type\": \"page\", \"value\": {\"page\": 76}, \"id\": \"4dad3782-7ed0-4d2f-8d1c-826ae010fbe9\"}]}, \"id\": \"5eeac932-e100-4527-bf3d-b01dffa762b3\"}, {\"type\": \"item\", \"value\": {\"title\": \"\", \"link\": [{\"type\": \"page\", \"value\": {\"page\": 63}, \"id\": \"924f19c3-9cba-4202-b7d7-6174304a04f0\"}]}, \"id\": \"c074a747-d491-46f2-b58d-0194a54bc4b6\"}, {\"type\": \"item\", \"value\": {\"title\": \"\", \"link\": [{\"type\": \"page\", \"value\": {\"page\": 69}, \"id\": \"9a8eb5ab-b3b3-4dd7-b329-3fbd8642e9c1\"}]}, \"id\": \"b4c1d443-54a9-4894-a1fd-b53799f99e8b\"}]}, \"id\": \"dc709992-6112-469f-ae71-f441f616ab15\"}, {\"type\": \"section\", \"value\": {\"heading\": \"Bake at home\", \"links\": [{\"type\": \"item\", \"value\": {\"title\": \"\", \"link\": [{\"type\": \"page\", \"value\": {\"page\": 80}, \"id\": \"532c558d-51ce-437f-a7e2-ac0931b8f193\"}]}, \"id\": \"fea78883-f8d2-4621-8ddd-076b6efb0586\"}, {\"type\": \"item\", \"value\": {\"title\": \"Skillet cornbread (PDF)\", \"link\": [{\"type\": \"document\", \"value\": {\"document\": 2}, \"id\": \"0e8c29c5-c3fe-4280-b8af-4644906c20f0\"}]}, \"id\": \"335ebed5-621d-46d5-9a92-963635c9082a\"}, {\"type\": \"item\", \"value\": {\"title\": \"Wikibooks cookbook\", \"link\": [{\"type\": \"external_url\", \"value\": {\"url\": \"https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents\"}, \"id\": \"1593d6b0-6983-4af3-bb01-976bb2af9d99\"}]}, \"id\": \"1275d04b-7fb6-455a-8ce6-17eee3ed8de7\"}]}, \"id\": \"c65613da-3572-4831-bf51-34effd7dd900\"}]",
       "mastodon_url": "https://fosstodon.org/@wagtail",
       "github_url": "https://github.com/wagtail/wagtail",
       "organisation_url": "https://wagtail.org/"
@@ -14625,7 +14626,7 @@
     "fields": {
       "collection": 5,
       "title": "Cookbook: Skillet Cornbread",
-      "file": "documents/Cookbook_Skillet_Cornbread_CUlyevp.pdf",
+      "file": "documents/Cookbook_Skillet_Cornbread.pdf",
       "created_at": "2023-09-01T16:21:54.244Z",
       "uploaded_by_user": ["admin"],
       "file_size": 93936,
