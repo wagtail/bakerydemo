@@ -682,19 +682,25 @@ caption {
 @media (min-width: 1150px) {
   .navigation__desktop {
     display: block;
+    flex: auto;
   }
 
   .navigation__search {
     display: block;
+    flex: 1 0 8rem;
+    max-width: 12.5rem;
     margin: 0 0 0 10px;
   }
 
-  .navigation__items {
-    padding: 0 0 0 20px;
+  .navigation__search-input {
+    width: 100%;
   }
 
-  .navigation__theme-toggle {
-    margin: 0 0 0 auto;
+  .navigation__items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    padding: 0 0 0 20px;
   }
 }
 
@@ -711,28 +717,14 @@ caption {
 }
 
 @media (min-width: 1150px) {
-    .navigation__desktop .navigation__items {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        padding: 0 0 0 10px;
-    }
-
-    .navigation__desktop .navigation__items > li {
-        float: none;
-        padding: 0 0 0 10px;
-    }
-}
   .navigation__items > li {
-    padding: 0 0 0 10px;
+    padding: 0;
   }
 
   .navigation__items > li > a {
-    padding: 10px;
-  }
-
-  .navigation__items > li:first-child {
-    padding: 0 0 0 20px;
+    display: block;
+    font-size: clamp(var(--font-sm), 1.4vw, var(--font-md));
+    padding: 10px 5px;
   }
 }
 
