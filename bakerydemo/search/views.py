@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
+from django.db.models import Case, When
 from django.shortcuts import render
 from wagtail.contrib.search_promotions.models import Query
 from wagtail.models import Page
@@ -24,21 +25,26 @@ def search(request):
             # But native DB search can't search specific fields in our models on a `Page` query.
             # So for demo purposes ONLY, we hard-code in the model names we want to search.
             blog_results = BlogPage.objects.live().search(search_query)
-            blog_page_ids = [p.page_ptr.id for p in blog_results]
+            blog_page_ids = [p.pk for p in blog_results]
 
             bread_results = BreadPage.objects.live().search(search_query)
-            bread_page_ids = [p.page_ptr.id for p in bread_results]
+            bread_page_ids = [p.pk for p in bread_results]
 
             location_results = LocationPage.objects.live().search(search_query)
-            location_result_ids = [p.page_ptr.id for p in location_results]
+            location_result_ids = [p.pk for p in location_results]
 
             recipe_results = RecipePage.objects.live().search(search_query)
-            recipe_page_ids = [p.page_ptr.id for p in recipe_results]
+            recipe_page_ids = [p.pk for p in recipe_results]
 
             page_ids = (
                 blog_page_ids + bread_page_ids + location_result_ids + recipe_page_ids
             )
-            search_results = Page.objects.live().filter(id__in=page_ids)
+            preserved_order = Case(
+                *[When(id=pk, then=pos) for pos, pk in enumerate(page_ids)]
+            )
+            search_results = (
+                Page.objects.live().filter(id__in=page_ids).order_by(preserved_order)
+            )
 
         query = Query.get(search_query)
 
