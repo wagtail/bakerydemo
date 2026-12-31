@@ -5,7 +5,7 @@
     <div class="homepage">
 
         <div class="container-fluid hero">
-            {% picture page.image format-{avif,webp,jpeg} fill-{800x650,1920x900} sizes="100vw" class="hero-image" alt="" %}
+            {% picture page.image format-{avif,webp,jpeg} fill-{800x650,1920x900} sizes="100vw" class="hero-image" alt="" preserve-svg %}
             <div class="hero-gradient-mask"></div>
             <div class="container">
                 <div class="row">
@@ -55,7 +55,7 @@
                         </div>
                     {% endif %}
                     {% if page.lead_image %}
-                        <figure>{% picture page.lead_image format-{avif,webp,jpeg} fill-590x413-c100 %}</figure>
+                        <figure>{% picture page.lead_image format-{avif,webp,jpeg} fill-590x413-c100 preserve-svg %}</figure>
                     {% endif %}
                 </div>
             </div>
